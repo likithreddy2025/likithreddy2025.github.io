@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Likith — PM Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #0B1D35;
+  --navy-mid: #142848;
+  --navy-light: #1E3A5F;
+  --blue: #2563EB;
+  --blue-light: #EFF6FF;
+  --gold: #C9A84C;
+  --gold-light: #FEF3C7;
+  --white: #FAFAFA;
+  --gray-50: #F8FAFC;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-400: #94A3B8;
+  --gray-600: #475569;
+  --gray-800: #1E293B;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --border: #E2E8F0;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 4rem;
+  background: rgba(11,29,53,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.nav-logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: #fff; letter-spacing: -0.3px; }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 13px; color: rgba(255,255,255,0.65); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+.nav-links a:hover { color: #fff; }
+.nav-cta { font-size: 13px; font-weight: 500; color: var(--navy); background: var(--gold); border: none; border-radius: var(--radius-sm); padding: 8px 18px; cursor: pointer; text-decoration: none; transition: opacity 0.2s; }
+.nav-cta:hover { opacity: 0.88; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(37,99,235,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 85%, rgba(201,168,76,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 35% at 10% 90%, rgba(37,99,235,0.10) 0%, transparent 55%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, black 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, black 0%, transparent 75%);
+  pointer-events: none;
+}
+/* Signature element: a calibration gauge that sweeps to 70%, echoing OEE 55→70% — the
+   measurement instrument at the center of how this person works. */
+.hero-gauge {
+  position: absolute; top: 50%; left: 50%;
+  width: 760px; height: 760px;
+  max-width: 92vw; max-height: 92vh;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.55;
+  z-index: 0;
+}
+.hero-gauge svg { width: 100%; height: 100%; }
+.gauge-track { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 1.5; stroke-linecap: round; }
+.gauge-fill {
+  fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 462; stroke-dashoffset: 462;
+  animation: gauge-sweep 2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  filter: drop-shadow(0 0 8px rgba(201,168,76,0.45));
+}
+.gauge-tick { stroke: rgba(255,255,255,0.14); stroke-width: 1.5; }
+.gauge-tick.major { stroke: rgba(201,168,76,0.5); stroke-width: 2; }
+@keyframes gauge-sweep { to { stroke-dashoffset: 0; } }
+.hero-content { position: relative; z-index: 1; max-width: 780px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1.75rem; padding: 6px 16px; border: 1px solid rgba(201,168,76,0.3); border-radius: 20px;
+  opacity: 0; animation: fade-up 0.7s ease 0.1s forwards;
+}
+.hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.hero-name {
+  font-family: 'DM Serif Display', serif; font-size: clamp(48px, 7vw, 80px); color: #fff;
+  line-height: 1.05; letter-spacing: -1px; margin-bottom: 0.5rem;
+  opacity: 0; animation: fade-up 0.8s ease 0.22s forwards;
+}
+.hero-name span { color: var(--gold); font-style: italic; }
+.hero-title {
+  font-size: clamp(14px, 2vw, 17px); color: rgba(255,255,255,0.55); letter-spacing: 0.05em;
+  margin-bottom: 1.5rem; font-weight: 400;
+  opacity: 0; animation: fade-up 0.8s ease 0.36s forwards;
+}
+.hero-subtitle { font-size: clamp(12px, 1.6vw, 14px); color: var(--gold); letter-spacing: 0.08em; font-weight: 500; display: inline-block; margin-top: 4px; }
+.hero-philosophy {
+  font-size: clamp(16px, 2.2vw, 20px); color: rgba(255,255,255,0.85); line-height: 1.65;
+  max-width: 580px; margin: 0 auto 2.5rem; font-weight: 300;
+  opacity: 0; animation: fade-up 0.8s ease 0.5s forwards;
+}
+.hero-philosophy strong { color: #fff; font-weight: 500; }
+.hero-btns {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 3.5rem;
+  opacity: 0; animation: fade-up 0.8s ease 0.62s forwards;
+}
+.btn-primary { font-size: 14px; font-weight: 500; color: var(--navy); background: var(--gold); border: none; border-radius: var(--radius-sm); padding: 12px 28px; cursor: pointer; text-decoration: none; transition: opacity 0.2s, transform 0.2s; }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-outline { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.8); background: transparent; border: 1px solid rgba(255,255,255,0.2); border-radius: var(--radius-sm); padding: 12px 28px; cursor: pointer; text-decoration: none; transition: border-color 0.2s, color 0.2s, transform 0.2s; }
+.btn-outline:hover { border-color: rgba(255,255,255,0.5); color: #fff; transform: translateY(-1px); }
+.hero-stats {
+  display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; padding-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  opacity: 0; animation: fade-up 0.8s ease 0.74s forwards;
+}
+.hero-stat { text-align: center; position: relative; }
+.hero-stat:not(:last-child)::after {
+  content: ''; position: absolute; right: -1rem; top: 50%; transform: translateY(-50%);
+  width: 1px; height: 28px; background: rgba(255,255,255,0.08);
+}
+.hero-stat-val { font-family: 'DM Serif Display', serif; font-size: 32px; color: #fff; line-height: 1; }
+.hero-stat-val span { color: var(--gold); }
+.hero-stat-lbl { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; letter-spacing: 0.05em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow, .hero-name, .hero-title, .hero-philosophy, .hero-btns, .hero-stats { animation: none; opacity: 1; }
+  .gauge-fill { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ── SECTION WRAPPER ── */
+.section { padding: 6rem 2rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.75rem; }
+.section-title { font-family: 'DM Serif Display', serif; font-size: clamp(28px, 4vw, 42px); color: var(--navy); line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 1rem; }
+.section-sub { font-size: 15px; color: var(--text-muted); line-height: 1.7; max-width: 580px; }
+
+/* ── ABOUT ── */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+.about-text p { font-size: 15px; color: var(--gray-600); line-height: 1.8; margin-bottom: 1rem; }
+.about-text p:last-child { margin-bottom: 0; }
+.about-highlight { font-size: 18px; color: var(--navy); font-weight: 400; line-height: 1.6; font-family: 'DM Serif Display', serif; font-style: italic; border-left: 3px solid var(--gold); padding-left: 1.25rem; margin-bottom: 1.5rem; }
+.about-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+.career-path { display: flex; align-items: center; gap: 8px; margin: 1.5rem 0; flex-wrap: wrap; }
+.career-step { flex: 1; min-width: 130px; background: var(--gray-50); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.875rem; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.career-step.active-step { background: var(--navy); border-color: var(--navy); }
+.career-step.active-step .career-label { color: #fff; }
+.career-step.active-step .career-sub { color: rgba(255,255,255,0.6); }
+.career-num { font-size: 11px; font-weight: 600; color: var(--gold); }
+.career-label { font-size: 13px; font-weight: 500; color: var(--navy); }
+.career-sub { font-size: 10px; color: var(--text-muted); }
+.career-arrow { font-size: 16px; color: var(--text-muted); flex-shrink: 0; }
+@media (max-width: 600px) { .career-path { flex-direction: column; } .career-arrow { transform: rotate(90deg); } }
+.pill { font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 20px; }
+.pill-navy { background: var(--navy); color: #fff; }
+.pill-gold { background: var(--gold-light); color: #92400E; }
+.pill-blue { background: var(--blue-light); color: #1E40AF; }
+.pill-gray { background: var(--gray-100); color: var(--gray-600); }
+.about-cards { display: grid; gap: 12px; }
+.about-card { background: var(--gray-50); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; }
+.about-card-icon { font-size: 20px; color: var(--blue); margin-bottom: 8px; }
+.about-card h4 { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+.about-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+/* ── ORIGIN STORY ── */
+.origin-section { background: var(--navy); color: #fff; }
+.origin-section .section-eyebrow { color: var(--gold); }
+.origin-section .section-title { color: #fff; }
+.origin-section .section-sub { color: rgba(255,255,255,0.55); }
+.chapter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.chapter-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-md); padding: 1.5rem; transition: background 0.2s; }
+.chapter-card:hover { background: rgba(255,255,255,0.08); }
+.ch-num { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.ch-title { font-size: 15px; font-weight: 500; color: #fff; margin-bottom: 8px; line-height: 1.4; }
+.ch-body { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+.origin-quote { background: rgba(201,168,76,0.1); border-left: 3px solid var(--gold); padding: 1.5rem 1.75rem; border-radius: 0; margin: 2.5rem 0; }
+.origin-quote p { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 20px; color: rgba(255,255,255,0.9); line-height: 1.65; margin: 0; }
+.origin-quote span { font-family: 'DM Sans', sans-serif; font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 8px; display: block; font-style: normal; }
+.data-pipeline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 2rem; }
+.pipeline-step { flex: 1; min-width: 120px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); padding: 1rem; text-align: center; }
+.pipeline-step .ps-icon { font-size: 22px; color: var(--gold); margin-bottom: 8px; }
+.pipeline-step .ps-name { font-size: 13px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+.pipeline-step .ps-desc { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.5; }
+.pipeline-arrow { font-size: 20px; color: rgba(255,255,255,0.25); flex-shrink: 0; }
+
+/* ── PROJECTS ── */
+.projects-section { background: var(--gray-50); }
+.compact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+.compact-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 1.75rem; display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s; }
+.compact-card:hover { box-shadow: 0 8px 24px rgba(11,29,53,0.08); transform: translateY(-2px); }
+.case-study-tag { display: inline-block; font-size: 11px; font-weight: 600; color: var(--navy); border: 1px solid var(--navy); border-radius: 20px; padding: 4px 14px; margin-bottom: 0.75rem; width: fit-content; }
+.compact-title { font-family: 'DM Serif Display', serif; font-size: 22px; line-height: 1.3; color: var(--navy); margin: 10px 0 8px; }
+.compact-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 0.75rem; }
+.compact-desc { font-size: 13.5px; color: var(--gray-600); line-height: 1.65; margin-bottom: 1.25rem; flex: 1; }
+.compact-metrics { display: flex; gap: 1.25rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.cc-metric { display: flex; flex-direction: column; }
+.cc-metric-val { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--navy); }
+.cc-metric-lbl { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+.learn-more-btn { font-size: 13px; font-weight: 500; color: #fff; background: var(--navy); border: none; border-radius: 24px; padding: 10px 22px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; width: fit-content; transition: opacity 0.2s; text-decoration: none; }
+.learn-more-btn:hover { opacity: 0.85; }
+#case-studies-area { margin-top: 2.5rem; }
+.project-tag { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+.tag-hybrid { background: #EFF6FF; color: #1E40AF; }
+.tag-waterfall { background: #F0FDF4; color: #166534; }
+.tag-coming { background: var(--gray-100); color: var(--gray-600); }
+.project-title { font-family: 'DM Serif Display', serif; font-size: 26px; line-height: 1.25; color: var(--navy); margin-bottom: 10px; }
+.project-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 1rem; }
+.project-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px,1fr)); gap: 1rem; padding: 1.25rem; background: var(--gray-50); border-radius: 16px; margin-bottom: 1.25rem; }
+.pm-val { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--navy); }
+.pm-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.project-card-body { padding: 0; flex: 1; display: flex; flex-direction: column; }
+.project-desc { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-bottom: 1.25rem; }
+.artifact-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.25rem; }
+.artifact-tab { font-size: 11px; font-weight: 500; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); color: var(--text-muted); background: #fff; cursor: pointer; transition: all 0.15s; }
+.artifact-tab.built { background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+.artifact-tab.pending { background: var(--gray-50); color: var(--gray-400); border-color: var(--border); cursor: default; }
+.project-footer { display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 0.5rem; }
+.view-btn { font-size: 14px; font-weight: 500; color: #fff; background: var(--navy); border: none; border-radius: 30px; padding: 12px 26px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: opacity 0.2s; }
+.view-btn:hover { opacity: 0.85; }
+.case-chevron { transition: transform 0.25s ease; font-size: 15px; }
+.case-study-panel { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; background: transparent; border-top: none; }
+.case-study-panel.open { max-height: none; margin-top: 1.25rem; background: #fff; border: 1px solid var(--border); border-radius: 20px; }
+.case-study-panel .case-study-inner { padding: 2rem; }
+.coming-card { background: #F4F1EA; border: 1.5px dashed var(--navy); border-radius: 24px; padding: 2rem; text-align: center; color: var(--text-muted); font-size: 14px; }
+.coming-card strong { display: block; font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+
+/* ── SKILLS ── */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.skill-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; }
+.skill-card h4 { font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.skill-card h4 i { font-size: 16px; color: var(--blue); }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: var(--gray-100); color: var(--gray-600); }
+
+/* ── CERTIFICATIONS ── */
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+.cert-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+.cert-icon { width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cert-icon i { font-size: 20px; color: var(--gold); }
+.cert-info h4 { font-size: 14px; font-weight: 500; color: var(--navy); margin-bottom: 4px; }
+.cert-info p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+.cert-badge { display: inline-block; font-size: 10px; font-weight: 500; padding: 3px 10px; border-radius: 20px; margin-top: 8px; }
+.cert-active { background: #FEF3C7; color: #92400E; }
+.cert-done { background: #DCFCE7; color: #166534; }
+
+/* ── CONTACT ── */
+.contact-section { background: var(--navy); }
+.contact-section .section-title { color: #fff; }
+.contact-section .section-sub { color: rgba(255,255,255,0.5); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+.contact-info p { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 1.5rem; }
+.contact-links { display: flex; flex-direction: column; gap: 10px; }
+.contact-link { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(255,255,255,0.7); text-decoration: none; padding: 12px 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); transition: background 0.2s; }
+.contact-link:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.contact-link i { font-size: 18px; color: var(--gold); }
+.contact-form-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 2rem; }
+.contact-form-box h3 { font-size: 16px; font-weight: 500; color: #fff; margin-bottom: 1.25rem; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 6px; letter-spacing: 0.03em; }
+.form-group input, .form-group textarea { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 14px; color: #fff; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; }
+.form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-submit { width: 100%; font-size: 14px; font-weight: 500; color: var(--navy); background: var(--gold); border: none; border-radius: var(--radius-sm); padding: 12px; cursor: pointer; margin-top: 4px; transition: opacity 0.2s; font-family: 'DM Sans', sans-serif; }
+.form-submit:hover { opacity: 0.9; }
+
+/* ── FOOTER ── */
+footer { background: #060F1C; padding: 2rem; text-align: center; font-size: 12px; color: rgba(255,255,255,0.25); }
+
+/* ── DIVIDER ── */
+.gold-divider { width: 48px; height: 3px; background: var(--gold); border-radius: 2px; margin: 1rem 0 2rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .about-grid, .chapter-grid, .contact-grid, .compact-grid { grid-template-columns: 1fr; }
+  .section { padding: 4rem 1.25rem; }
+  .project-card-header { flex-direction: column; }
+  .data-pipeline { flex-direction: column; }
+  .pipeline-arrow { transform: rotate(90deg); }
+}
+
+/* ── TABLER ICONS ── */
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css');
+
+
+/* ===== CASE STUDY ACCORDION STYLES ===== */
+/* NAV */
+
+
+
+
+
+
+/* HERO */
+.cs-case-hero { background: var(--navy); padding: 8rem 2rem 4rem; color: #fff; }
+.cs-case-hero-inner { max-width: 1000px; margin: 0 auto; }
+.cs-tag-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:1rem; }
+.cs-tag { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+.cs-tag-hybrid { background:#1E3A5F; color:#93C5FD; }
+.cs-tag-complete { background:#14532D; color:#86EFAC; }
+.cs-tag-gray { background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.7); }
+.cs-case-title { font-family:'DM Serif Display',serif; font-size: clamp(32px,5vw,52px); line-height:1.1; margin-bottom: 0.75rem; }
+.cs-case-meta { font-size: 14px; color: rgba(255,255,255,0.55); margin-bottom: 2rem; }
+.cs-quote-block { background: rgba(201,168,76,0.1); border-left: 3px solid var(--gold); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+.cs-quote-block p { font-family:'DM Serif Display',serif; font-style: italic; font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.92); }
+.cs-hero-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; margin-top:2rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.1); }
+.cs-hm-val { font-family:'DM Serif Display',serif; font-size:26px; color:#fff; }
+.cs-hm-lbl { font-size:10px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.05em; margin-top:2px; }
+
+/* MAIN CONTENT */
+.cs-content { max-width: 1000px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+.cs-section-block { margin-bottom: 2.5rem; }
+.cs-section-head { display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.25rem; }
+.cs-section-head h2 { font-family:'DM Serif Display',serif; font-size: 24px; color: var(--navy); }
+.cs-section-num { font-size: 11px; color: var(--text-muted); font-weight:500; letter-spacing:0.05em; text-transform:uppercase; }
+
+/* BUSINESS IMPACT */
+.cs-impact-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.cs-impact-card { background: linear-gradient(135deg, var(--navy) 0%, #142848 100%); border-radius: var(--radius-lg); padding: 1.5rem; color: #fff; }
+.cs-impact-icon { width:38px; height:38px; border-radius:50%; background: rgba(201,168,76,0.2); color: var(--gold); display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom: 0.75rem; }
+.cs-impact-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 0.5rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.04em; }
+.cs-impact-card p { font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.85); }
+.cs-impact-card p strong { color: #fff; }
+
+/* ORIGIN STORY chapters */
+.cs-chapter-grid { display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.cs-chapter-card { background: var(--gray-50); border:1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; }
+.cs-ch-num { font-size:10px; font-weight:500; text-transform:uppercase; letter-spacing:0.06em; color: var(--blue); margin-bottom:6px; }
+.cs-ch-title { font-size:14px; font-weight:500; color: var(--navy); margin-bottom:6px; }
+.cs-ch-body { font-size:12.5px; color: var(--text-muted); line-height:1.65; }
+
+/* GENERIC ARTIFACT CARD */
+.cs-artifact-card { background:#fff; border:1px solid var(--border); border-radius: var(--radius-lg); overflow:hidden; margin-bottom: 1rem; }
+.cs-artifact-toggle { width:100%; text-align:left; background:none; border:none; padding: 1.25rem 1.5rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-family:'DM Sans',sans-serif; }
+.cs-artifact-toggle-left { display:flex; align-items:center; gap: 12px; }
+.cs-artifact-icon { width:36px; height:36px; border-radius:50%; background: var(--blue-light); color: var(--blue); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.cs-artifact-name { font-size:15px; font-weight:500; color: var(--navy); }
+.cs-artifact-sub { font-size:12px; color: var(--text-muted); margin-top:2px; }
+.cs-chevron { transition: transform 0.2s; color: var(--text-muted); font-size: 18px; }
+.cs-artifact-card.open .cs-chevron { transform: rotate(180deg); }
+.cs-artifact-body { display:none; padding: 0 1.5rem 1.5rem; border-top: 1px solid var(--border); }
+.cs-artifact-card.open .cs-artifact-body { display:block; padding-top: 1.25rem; }
+
+/* shared mini styles inside artifact bodies */
+.cs-kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:8px; margin-bottom:1rem; }
+.cs-kpi-box { background: var(--gray-50); border-radius: var(--radius-sm); padding:0.7rem 0.85rem; }
+.cs-kpi-val { font-size:18px; font-weight:500; color: var(--navy); }
+.cs-kpi-lbl { font-size:10px; color: var(--text-muted); margin-top:2px; }
+.cs-field-row { display:grid; grid-template-columns:140px 1fr; gap:8px; padding:7px 0; border-bottom:1px solid var(--gray-100); font-size:13px; }
+.cs-field-row:last-child { border-bottom:none; }
+.cs-field-lbl { color: var(--text-muted); font-size:11px; }
+.cs-field-val { color: var(--text); line-height:1.5; }
+.cs-mini-table { width:100%; border-collapse:collapse; font-size:12px; margin-top:0.5rem; }
+.cs-mini-table th { background: var(--gray-50); text-align:left; padding:6px 8px; font-size:10px; text-transform:uppercase; color: var(--text-muted); border:1px solid var(--border); }
+.cs-mini-table td { padding:6px 8px; border:1px solid var(--border); color: var(--text-muted); vertical-align:top; }
+.cs-mini-table td:first-child { color: var(--text); font-weight:500; }
+.cs-pill-sm { font-size:10px; font-weight:500; padding:2px 8px; border-radius:20px; white-space:nowrap; }
+.bar-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+.bar-lbl { font-size:11px; color: var(--text-muted); width:90px; flex-shrink:0; }
+.bar-track { flex:1; height:14px; background: var(--gray-100); border-radius:3px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:3px; display:flex; align-items:center; padding-left:6px; font-size:9px; font-weight:500; }
+.cs-raci-key { display:inline-flex; width:20px; height:20px; border-radius:50%; align-items:center; justify-content:center; font-size:9px; font-weight:600; }
+.cs-note { background: var(--gray-50); border-radius: var(--radius-sm); padding: 0.75rem 0.9rem; font-size:12px; color: var(--text-muted); line-height:1.6; margin-top:0.5rem; }
+.cs-story-mini { border-left:2px solid var(--blue); padding-left:0.85rem; margin-bottom:0.75rem; }
+.cs-story-mini h5 { font-size:12.5px; font-weight:500; color:var(--navy); margin-bottom:2px; }
+.cs-story-mini p { font-size:12px; color:var(--text-muted); line-height:1.55; }
+
+/* expand all button */
+.cs-expand-all { font-size:12px; font-weight:500; color: var(--blue); background: var(--blue-light); border:none; border-radius: var(--radius-sm); padding:6px 14px; cursor:pointer; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">L<span>.</span>Soma Rama Reddy</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-gauge" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <path class="gauge-track" d="M 101,299 A 140,140 0 1,1 299,299"/>
+      <path class="gauge-fill" d="M 101,299 A 140,140 0 1,1 313.3,117.7"/>
+      <g class="gauge-ticks">
+        <line class="gauge-tick major" x1="113.7" y1="286.3" x2="101.0" y2="299.0"/>
+        <line class="gauge-tick" x1="78.3" y1="239.6" x2="66.9" y2="243.3"/>
+        <line class="gauge-tick" x1="73.6" y1="180.0" x2="61.7" y2="178.1"/>
+        <line class="gauge-tick" x1="96.4" y1="124.8" x2="86.7" y2="117.7"/>
+        <line class="gauge-tick major" x1="141.9" y1="86.0" x2="136.4" y2="75.3"/>
+        <line class="gauge-tick" x1="200.0" y1="78.0" x2="200.0" y2="60.0"/>
+        <line class="gauge-tick major" x1="258.1" y1="86.0" x2="263.6" y2="75.3"/>
+        <line class="gauge-tick" x1="303.6" y1="124.8" x2="313.3" y2="117.7"/>
+        <line class="gauge-tick" x1="326.4" y1="180.0" x2="338.3" y2="178.1"/>
+        <line class="gauge-tick major" x1="321.7" y1="239.6" x2="333.1" y2="243.3"/>
+        <line class="gauge-tick" x1="286.3" y1="286.3" x2="299.0" y2="299.0"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-name">Likith <span>Soma Rama Reddy</span></h1>
+    <p class="hero-title">Project Management Professional<br/><span class="hero-subtitle">PMP Certified</span></p>
+    <p class="hero-philosophy">I lead projects from <strong>observation to closure</strong> — with data, empathy, and structure.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-outline">Get in touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-val">250<span>+</span></div><div class="hero-stat-lbl">Products delivered</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">88<span>%</span></div><div class="hero-stat-lbl">On-time delivery</div></div>
+      <div class="hero-stat"><div class="hero-stat-val">55<span>→70%</span></div><div class="hero-stat-lbl">OEE improvement</div></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <p class="section-eyebrow">About me</p>
+    <h2 class="section-title">PM who finds the problem before it finds the project</h2>
+    <div class="gold-divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="about-highlight">"I lead projects from observation to closure — with data, empathy, and structure."</p>
+        <p>I started as an Operations Analyst — learning the core of the company from the ground up. How the processes worked, how the company actually operated day to day, what it took to get a job done. I learned the basic principles the business ran on, grounded in lean thinking: profit, productivity, and effectiveness as the constant measures of whether work mattered.</p>
+        <p>That foundation shaped everything after it. The transition from Operations Analyst to Project Coordinator to Manufacturing Project Manager was layered, not sudden — each role built directly on what I'd learned in the one before. By the time I was coordinating formal projects, I wasn't applying theory to an unfamiliar business. I already understood how the company made money and where it lost time.</p>
+        <p>My projects don't start with a brief handed down from above. They start with me noticing something that isn't working, asking why, gathering data, and building the case for change. I've led teams I didn't manage, convinced stakeholders with data instead of opinion, and delivered outcomes that stuck — because I don't close a project until the gains are standardized and the team knows how to sustain them.</p>
+        <div class="career-path">
+          <div class="career-step"><span class="career-num">1</span><span class="career-label">Operations Analyst</span><span class="career-sub">Learned the core business</span></div>
+          <div class="career-arrow">→</div>
+          <div class="career-step"><span class="career-num">2</span><span class="career-label">Project Coordinator</span><span class="career-sub">Applied it to formal projects</span></div>
+          <div class="career-arrow">→</div>
+          <div class="career-step active-step"><span class="career-num">3</span><span class="career-label">Manufacturing Project Manager</span><span class="career-sub">Owned the core operation</span></div>
+        </div>
+        <div class="about-pills">
+          <span class="pill pill-navy">PMP Certified</span>
+          <span class="pill pill-gold">Lean Six Sigma DMAIC</span>
+          <span class="pill pill-blue">Hybrid methodology</span>
+          <span class="pill pill-blue">Waterfall</span>
+          <span class="pill pill-gray">Manufacturing</span>
+          <span class="pill pill-gray">Operations</span>
+        </div>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon"><i class="ti ti-eye"></i></div>
+          <h4>I observe before I plan</h4>
+          <p>Every project I've led started with watching what was actually happening — not what people reported was happening. Data collection before scope definition.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon"><i class="ti ti-chart-bar"></i></div>
+          <h4>I build the case with numbers</h4>
+          <p>Opinion doesn't move sponsors. I design data collection systems — even with free tools like Google Forms — to make the business case undeniable.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon"><i class="ti ti-users"></i></div>
+          <h4>I lead through empathy</h4>
+          <p>Most of my team members didn't report to me. I got their commitment — not just compliance — by aligning to their concerns before asking for their effort.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon"><i class="ti ti-check"></i></div>
+          <h4>I close properly</h4>
+          <p>A project isn't done when the metric is hit. It's done when the improvement is standardized, documented, and handed over in a way that actually sticks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section projects-section" id="projects">
+  <div class="section-inner">
+    <p class="section-eyebrow">Project portfolio</p>
+    <h2 class="section-title">Full PMBOK lifecycle. Documented end to end.</h2>
+    <div class="gold-divider"></div>
+    <p class="section-sub">Each project includes a full case study with all 11 PM artifacts — charter, WBS, Gantt, risk register, RACI, and more.</p>
+
+    <div class="compact-grid">
+      <div class="compact-card">
+        <span class="case-study-tag">Case Study</span>
+        <span class="project-tag tag-hybrid" style="margin-top:10px;">Hybrid · DMAIC + Agile</span>
+        <h3 class="compact-title">Production process optimization</h3>
+        <p class="compact-meta">Project Coordinator · Nandhi Shree Engineering Works · Jan – May 2022 · 5 months</p>
+        <p class="compact-desc">Identified declining shop floor productivity independently — no one assigned this project. Built the business case using a self-designed Google Forms data pipeline, validated over 3 months for consistency, then led a 5-month DMAIC + Agile hybrid initiative that delivered a 15-point OEE gain with zero capital expenditure.</p>
+        <div class="compact-metrics"><div class="cc-metric"><span class="cc-metric-val">55→70%</span><span class="cc-metric-lbl">OEE improvement</span></div><div class="cc-metric"><span class="cc-metric-val">−20%</span><span class="cc-metric-lbl">Downtime reduction</span></div><div class="cc-metric"><span class="cc-metric-val">+18%</span><span class="cc-metric-lbl">Throughput gain</span></div></div>
+        <a class="learn-more-btn" href="#case-p1" target="_blank" rel="noopener">Learn More <i class="ti ti-arrow-right"></i></a>
+      </div>
+      <div class="compact-card">
+        <span class="case-study-tag">Case Study</span>
+        <span class="project-tag tag-waterfall" style="margin-top:10px;">Continuous · Workload-Governed</span>
+        <h3 class="compact-title">Customer data digitization</h3>
+        <p class="compact-meta">Project Coordinator · Nandhi Shree Engineering Works · 2021 · 10 months</p>
+        <p class="compact-desc">Leadership directed a pivot to recover revenue from existing customers during a COVID-driven demand shock. Diagnosed the real blocker — 27 years of business with no customer database — and built a combined verify-and-call process that turned old bills into a revenue engine generating up to 70% of company turnover at peak, at zero additional cost.</p>
+        <div class="compact-metrics"><div class="cc-metric"><span class="cc-metric-val">~17,000</span><span class="cc-metric-lbl">Records digitized</span></div><div class="cc-metric"><span class="cc-metric-val">70%</span><span class="cc-metric-lbl">Business conversion</span></div><div class="cc-metric"><span class="cc-metric-val">~70%</span><span class="cc-metric-lbl">Peak revenue share</span></div></div>
+        <a class="learn-more-btn" href="#case-p2" target="_blank" rel="noopener">Learn More <i class="ti ti-arrow-right"></i></a>
+      </div>
+      <div class="compact-card">
+        <span class="case-study-tag">Case Study</span>
+        <span class="project-tag tag-waterfall" style="margin-top:10px;">Waterfall · Multi-Branch</span>
+        <h3 class="compact-title">Vendor diversification & supply chain risk mitigation</h3>
+        <p class="compact-meta">Project Coordinator · Nandhi Shree Engineering Works · 4 months · 3 branches</p>
+        <p class="compact-desc">The MD identified that 3 equidistant branches all sourced from one vendor market co-located with only one of them — costing the other two an extra 4 days of transit and higher logistics costs. Traveled daily across all 3 branches to qualify local vendors across 8 categories, localizing 5 successfully and honestly recommending the original vendor be retained for 3 where the economics didn't work.</p>
+        <div class="compact-metrics"><div class="cc-metric"><span class="cc-metric-val">8–12%</span><span class="cc-metric-lbl">Cost reduction</span></div><div class="cc-metric"><span class="cc-metric-val">5/8</span><span class="cc-metric-lbl">Categories localized</span></div><div class="cc-metric"><span class="cc-metric-val">−4 days</span><span class="cc-metric-lbl">Lead time gap closed</span></div></div>
+        <a class="learn-more-btn" href="#case-p3" target="_blank" rel="noopener">Learn More <i class="ti ti-arrow-right"></i></a>
+      </div>
+      <div class="compact-card">
+        <span class="case-study-tag">Case Study</span>
+        <span class="project-tag tag-hybrid" style="margin-top:10px;">Ongoing · Core Operation</span>
+        <h3 class="compact-title">Agricultural equipment manufacturing</h3>
+        <p class="compact-meta">Manufacturing Project Manager · Nandhi Shree Engineering Works · Ongoing, runs in parallel with Projects 1-3</p>
+        <p class="compact-desc">The company's core revenue operation — delivering 250+ individually specified builds across 6 product lines using three distinct manufacturing strategies. Ran continuously while Projects 1, 2, and 3 were independently identified and executed alongside it, with quality discipline from Project 1 carried directly into daily operations.</p>
+        <div class="compact-metrics"><div class="cc-metric"><span class="cc-metric-val">250+</span><span class="cc-metric-lbl">Products delivered</span></div><div class="cc-metric"><span class="cc-metric-val">6</span><span class="cc-metric-lbl">Product lines</span></div><div class="cc-metric"><span class="cc-metric-val">88%</span><span class="cc-metric-lbl">On-time delivery</span></div></div>
+        <a class="learn-more-btn" href="#case-p4" target="_blank" rel="noopener">Learn More <i class="ti ti-arrow-right"></i></a>
+      </div>
+    </div>
+
+<div id="case-studies-area"><div class="case-study-panel" id="case-p1">
+        <div class="case-study-inner">
+<!-- BUSINESS IMPACT -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Business Impact</h2>
+      <span class="cs-section-num">Quantitative proof</span>
+    </div>
+    <div class="cs-impact-grid">
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-currency-dollar"></i></div>
+        <h4>Capital Efficiency</h4>
+        <p>Achieved <strong>$0 capex utilization</strong> by optimizing existing operational infrastructure and open-source workflows — every gain came from process and people, not spend.</p>
+      </div>
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-gauge"></i></div>
+        <h4>Asset Optimization</h4>
+        <p>Accelerated Overall Equipment Effectiveness (OEE) from a <strong>stagnant 55% baseline</strong> to a <strong>sustained 70%+</strong> — validated and held, not a one-time spike.</p>
+      </div>
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-trending-up"></i></div>
+        <h4>Capacity Liberation</h4>
+        <p>Delivered an <strong>18% throughput gain</strong> and slashed unplanned equipment downtime by <strong>20%</strong> — within a strict 5-month timeline.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- METHODOLOGY MATURITY -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Hybrid Methodology Maturity</h2>
+      <span class="cs-section-num">Why DMAIC + Agile</span>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-muted);line-height:1.75;margin-bottom:1rem;">Combining Six Sigma (DMAIC) with Agile wasn't a textbook choice — it was selected to fit a small, colocated manufacturing team operating under real constraints. Tools were chosen for the environment, not imposed on it.</p>
+    <div class="cs-chapter-grid">
+      <div class="cs-chapter-card">
+        <p class="cs-ch-num">The DMAIC structure</p>
+        <p class="cs-ch-title">Rigor for root cause analysis</p>
+        <p class="cs-ch-body">Used to methodically define, measure, and pinpoint the actual root causes behind the 55% OEE bottleneck — confirming causes with data before committing to any fix.</p>
+      </div>
+      <div class="cs-chapter-card">
+        <p class="cs-ch-num">The Agile layer</p>
+        <p class="cs-ch-title">Speed for a small, nimble team</p>
+        <p class="cs-ch-body">Daily colocated standups and visual management boards replaced heavy corporate reporting — kept the team able to pivot quickly, including absorbing the 2-week RCA delay without missing the close date.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORIGIN STORY -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Origin Story</h2>
+      <span class="cs-section-num">How it started</span>
+    </div>
+    <div class="cs-chapter-grid">
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 1</p><p class="cs-ch-title">A gradual decline nobody wanted to name</p><p class="cs-ch-body">Productivity falling week by week. Operators blaming machines, maintenance blaming operators. No documentation, no tracking, no pattern recognition.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 2</p><p class="cs-ch-title">Doubt, assumptions, informal investigation</p><p class="cs-ch-body">Casual conversations with operators on the floor. The same problems kept surfacing — same machines, same bottlenecks. Hypothesis formed: efficiency problem, not capacity.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 3</p><p class="cs-ch-title">The MD was listening — but complacent</p><p class="cs-ch-body">Took observations to the MD informally. He listened, accepted, but wasn't alarmed. Realization: opinion won't move this. Data will.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 4</p><p class="cs-ch-title">Building the data system from scratch</p><p class="cs-ch-body">No budget, no IT system. Designed a Google Form for operators — auto-collected into Google Sheets. A live shop floor database built from free tools.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 5</p><p class="cs-ch-title">Experienced operators, young coordinator</p><p class="cs-ch-body">Senior operators saw the form as micromanagement. Navigated resistance through empathy — "your experience is the most valuable input."</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 6</p><p class="cs-ch-title">The data confirmed everything</p><p class="cs-ch-body">3 months of consistency checks. OEE confirmed at 55% — stable across the period. Project formally authorized via signed document, January 2022.</p></div>
+    </div>
+  </div>
+
+  <!-- ARTIFACTS HEADER -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Project Artifacts</h2>
+      <button class="cs-expand-all" data-project="p1" onclick="toggleAll('p1')">Expand all</button>
+    </div>
+
+    <!-- ARTIFACT 1: CHARTER -->
+    <div class="cs-artifact-card" id="p1-art1">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art1')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-file-text"></i></div>
+          <div><div class="cs-artifact-name">1. Project Charter</div><div class="cs-artifact-sub">Objectives, scope, success criteria, formal sign-off</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:1rem;">This project originated from a shop floor observation by the Project Coordinator, who independently identified declining productivity, unplanned machine breakdowns, and inconsistent changeover practices. Three full months of data were deliberately collected — not as a one-time snapshot, but to confirm the problem was a consistent, recurring pattern.</p>
+        <div class="bar-row"><span class="bar-lbl">Month 1</span><div class="bar-track"><div class="bar-fill" style="width:54%;background:#B4B2A9;color:#2C2C2A;">54% OEE</div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Month 2</span><div class="bar-track"><div class="bar-fill" style="width:56%;background:#B4B2A9;color:#2C2C2A;">56% OEE</div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Month 3</span><div class="bar-track"><div class="bar-fill" style="width:55%;background:#B4B2A9;color:#2C2C2A;">55% OEE</div></div></div>
+        <div class="cs-kpi-row" style="margin-top:1rem;">
+          <div class="cs-kpi-box"><div class="cs-kpi-val">≥70%</div><div class="cs-kpi-lbl">OEE target</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">−15-20%</div><div class="cs-kpi-lbl">Changeover</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">₹0</div><div class="cs-kpi-lbl">Capex</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">5mo</div><div class="cs-kpi-lbl">Duration</div></div>
+        </div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Project team</span><span class="cs-field-val">Maintenance Technician, Quality Inspector, Operator A & Operator B</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Authorization</span><span class="cs-field-val">Formal signed document — Managing Director, January 2022</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Target rationale</span><span class="cs-field-val">Calculated from OEE-to-productivity mapping, calibrated against realistic human factors to avoid overburdening the team</span></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 2: STAKEHOLDER REGISTER -->
+    <div class="cs-artifact-card" id="p1-art2">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art2')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-users"></i></div>
+          <div><div class="cs-artifact-name">2. Stakeholder Register</div><div class="cs-artifact-sub">Power/interest mapping and engagement strategy</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Stakeholder</th><th>Power</th><th>Interest</th><th>Strategy</th></tr>
+          <tr><td>Managing Director</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Manage closely — weekly data-backed updates</td></tr>
+          <tr><td>Likith Soma Rama Reddy (Project Coordinator)</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td>Drive & coordinate — single point of accountability across all other engagement</td></tr>
+          <tr><td>Maintenance Technician</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Consult & involve — daily standups</td></tr>
+          <tr><td>Quality Inspector</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td>Consult & involve — weekly quality checks</td></tr>
+          <tr><td>Operator A / Operator B</td><td><span class="cs-pill-sm" style="background:#F1F5F9;color:#64748B;">Low</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Keep informed — co-design, empathy-led</td></tr>
+          <tr><td>Other 8 operators</td><td><span class="cs-pill-sm" style="background:#F1F5F9;color:#64748B;">Low</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td>Keep informed — visual boards</td></tr>
+          <tr><td>Machine dealers/mfrs</td><td><span class="cs-pill-sm" style="background:#F1F5F9;color:#64748B;">Low</span></td><td><span class="cs-pill-sm" style="background:#F1F5F9;color:#64748B;">Low</span></td><td>Monitor — consulted on specs only</td></tr>
+        </table>
+        <div class="cs-note">Most operators sit in low power / high interest — the "keep informed, treat with respect" zone that required empathy-led engagement rather than authority-led management.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 3: WBS -->
+    <div class="cs-artifact-card" id="p1-art3">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art3')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-list-tree"></i></div>
+          <div><div class="cs-artifact-name">3. Work Breakdown Structure</div><div class="cs-artifact-sub">5 phases, task-level estimates with ranges</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Phase</th><th>Key tasks</th><th>Est.</th></tr>
+          <tr><td>1.1 Define</td><td>Charter, team setup, briefing, stakeholder register</td><td>~11d</td></tr>
+          <tr><td>1.2 Measure</td><td>Extend Google Forms, validate data collection, calculate baseline</td><td>~30d</td></tr>
+          <tr><td>1.3 Analyze</td><td>Fishbone (full team), 5-Why, prioritize countermeasures</td><td>~10d</td></tr>
+          <tr><td>1.4 Improve</td><td>Checklists, PM schedules, training, visual boards (parallel/sequential mix)</td><td>~24d</td></tr>
+          <tr><td>1.5 Control & Close</td><td>Final audit, standardize, gradual handover, lessons learned</td><td>~22d</td></tr>
+        </table>
+        <div class="cs-note">Every task carried a base estimate with a ± range, derived from 3 months of historical task-level data rather than guessed durations — a range-based estimating approach.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 4: GANTT -->
+    <div class="cs-artifact-card" id="p1-art4">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art4')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-calendar"></i></div>
+          <div><div class="cs-artifact-name">4. Gantt Chart</div><div class="cs-artifact-sub">Timeline, dependencies, critical path</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="bar-row"><span class="bar-lbl">Jan — Define</span><div class="bar-track"><div class="bar-fill" style="width:90%;background:#378ADD;"></div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Feb — Measure</span><div class="bar-track"><div class="bar-fill" style="width:95%;background:#378ADD;"></div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Mar — Analyze</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#A32D2D;">slipped ~2wk</div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Apr — Improve</span><div class="bar-track"><div class="bar-fill" style="width:85%;background:#1D9E75;"></div></div></div>
+        <div class="bar-row"><span class="bar-lbl">May — Control</span><div class="bar-track"><div class="bar-fill" style="width:75%;background:#EF9F27;"></div></div></div>
+        <div class="cs-note"><strong>Critical path:</strong> root cause analysis in the Analyze phase. Confirming the right causes — not just the obvious one — depends on human judgment and imperfect data, and it ran roughly 2 weeks over plan here. Sequential, interdependent, and parallel task dependencies converged at the assembly line stage during Improve.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 5: RACI -->
+    <div class="cs-artifact-card" id="p1-art5">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art5')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-table"></i></div>
+          <div><div class="cs-artifact-name">5. RACI Matrix</div><div class="cs-artifact-sub">Shared accountability, MD as active participant</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Task</th><th>Likith (PM)</th><th>Maint. Tech</th><th>Quality Insp.</th><th>Operators</th><th>MD</th></tr>
+          <tr><td>Charter & setup</td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td></tr>
+          <tr><td>Data collection</td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#FEF3C7;color:#92400E;">C</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td></tr>
+          <tr><td>Fishbone / 5-Why</td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td></tr>
+          <tr><td>Checklist/board rollout</td><td><span class="cs-raci-key" style="background:#FEF3C7;color:#92400E;">C</span></td><td><span class="cs-raci-key" style="background:#FEF3C7;color:#92400E;">C</span></td><td><span class="cs-raci-key" style="background:#FEF3C7;color:#92400E;">C</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td></tr>
+          <tr><td>Handover & close</td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td></tr>
+        </table>
+        <div class="cs-note">Fishbone/5-Why deliberately shows everyone — including the MD — as jointly Accountable. The MD attended weekly meetings and actively brainstormed root causes, unusually hands-on for a Managing Director.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 6: RISK REGISTER -->
+    <div class="cs-artifact-card" id="p1-art6">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art6')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-alert-triangle"></i></div>
+          <div><div class="cs-artifact-name">6. Risk Register</div><div class="cs-artifact-sub">7 risks tracked, 1 materialized</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Risk</th><th>Prob.</th><th>Impact</th><th>Status</th></tr>
+          <tr><td>Operator resistance</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Mitigated</span></td></tr>
+          <tr><td>Data accuracy (employee credibility)</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Mitigated</span></td></tr>
+          <tr><td>Maintenance resource constraints</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Mitigated</span></td></tr>
+          <tr><td>Production schedule conflicts</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Mitigated</span></td></tr>
+          <tr><td>Root cause analysis delay</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">Occurred</span></td></tr>
+          <tr><td>MD complacency resurfacing</td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Low</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Mitigated</span></td></tr>
+          <tr><td>Gains reverting post-handover</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Mitigated</span></td></tr>
+        </table>
+        <div class="cs-note">Only the root cause analysis delay actually materialized — everything else was anticipated and managed before becoming a problem.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 7: COMMUNICATION PLAN -->
+    <div class="cs-artifact-card" id="p1-art7">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art7')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-message-circle"></i></div>
+          <div><div class="cs-artifact-name">7. Communication Plan</div><div class="cs-artifact-sub">Colocated, face-to-face model</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-field-row"><span class="cs-field-lbl">Daily team session</span><span class="cs-field-val">Face-to-face, colocated on shop floor — full team, no formal invites needed</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Weekly MD check-in</span><span class="cs-field-val">Separate session, verbal only — root cause brainstorming + progress, no written reports</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Wider operator group</span><span class="cs-field-val">Visual management board — continuous, passive broadcast channel</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Rest of company</span><span class="cs-field-val">Visual board, visible to anyone on the floor</span></div>
+        <div class="cs-note">A lightweight model matched to a small, colocated manufacturing team — not a corporate template that didn't fit reality.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 8: COST BASELINE -->
+    <div class="cs-artifact-card" id="p1-art8">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art8')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-coin"></i></div>
+          <div><div class="cs-artifact-name">8. Cost Baseline</div><div class="cs-artifact-sub">Labor/time as the real cost, ₹0 capex held</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="bar-row"><span class="bar-lbl">Define</span><div class="bar-track"><div class="bar-fill" style="width:15%;background:#B4B2A9;color:#2C2C2A;">~15%</div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Measure</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:#85B7EB;color:#0C447C;">~20%</div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Analyze</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:#EF9F27;color:#412402;">~30%</div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Improve</span><div class="bar-track"><div class="bar-fill" style="width:35%;background:#1D9E75;color:#06392B;">~35%</div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Control</span><div class="bar-track"><div class="bar-fill" style="width:20%;background:#9FE1CB;color:#085041;">~20%</div></div></div>
+        <div class="cs-note">Rough, directional time allocation — not exact hours, since no formal time-tracking system existed. Capital expenditure held at ₹0 throughout as an active constraint, not a default.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 9: CHANGE LOG -->
+    <div class="cs-artifact-card" id="p1-art9">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art9')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-git-pull-request"></i></div>
+          <div><div class="cs-artifact-name">9. Change Log</div><div class="cs-artifact-sub">1 change request, scope held stable</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-field-row"><span class="cs-field-lbl">CR-001</span><span class="cs-field-val">Schedule extension — Analyze phase root cause confirmation, ~2 week push into April</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Raised by</span><span class="cs-field-val">Likith, in weekly MD check-in, mid-March 2022</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Decision</span><span class="cs-field-val">Approved verbally — absorbed within existing schedule buffer, no change to close date</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Scope changes</span><span class="cs-field-val">None — all 4 machine types remained in scope as originally chartered</span></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 10: LESSONS LEARNED -->
+    <div class="cs-artifact-card" id="p1-art10">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art10')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-bulb"></i></div>
+          <div><div class="cs-artifact-name">10. Lessons Learned</div><div class="cs-artifact-sub">Honest reflection on the project</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-story-mini"><h5>What I'd do differently</h5><p>Bring operators into Define, not just Improve — their concerns about feasibility could have shaped root cause analysis earlier.</p></div>
+        <div class="cs-story-mini"><h5>What surprised me</h5><p>Root cause analysis with 4 different perspectives took longer than expected. The bottleneck wasn't the data work — it was getting people to agree on what was actually true.</p></div>
+        <div class="cs-story-mini"><h5>What I'm most proud of</h5><p>Building the business case myself, before anyone asked me to — using a free tool, training people who didn't report to me, and teaching myself data analysis to make the case credible.</p></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 11: DASHBOARD -->
+    <div class="cs-artifact-card" id="p1-art11">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p1-art11')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-layout-dashboard"></i></div>
+          <div><div class="cs-artifact-name">11. Project Dashboard</div><div class="cs-artifact-sub">Final summary — RAG status and outcomes</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-kpi-row">
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">Green</div><div class="cs-kpi-lbl">Scope</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#92400E;">Amber</div><div class="cs-kpi-lbl">Schedule</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">Green</div><div class="cs-kpi-lbl">Cost</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">Green</div><div class="cs-kpi-lbl">Quality</div></div>
+        </div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Final status</span><span class="cs-field-val">Project closed — successful. All 11 artifacts complete, full PMBOK lifecycle documented.</span></div>
+      </div>
+    </div>
+
+  </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+<div class="case-study-panel" id="case-p2">
+        <div class="case-study-inner">
+<!-- BUSINESS IMPACT -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Business Impact</h2>
+      <span class="cs-section-num">Quantitative proof</span>
+    </div>
+    <div class="cs-impact-grid">
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-currency-dollar"></i></div>
+        <h4>Revenue Recovery</h4>
+        <p>At peak periods, this initiative drove <strong>up to 70% of total net turnover</strong> — averaging <strong>30–40%</strong> — using only existing staff and free tools.</p>
+      </div>
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-database"></i></div>
+        <h4>Zero-Cost Infrastructure</h4>
+        <p>Digitized <strong>~17,000 records spanning 27 years</strong> and built a working customer database with <strong>$0 in additional spend</strong> — Excel and phones only.</p>
+      </div>
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-refresh"></i></div>
+        <h4>Permanent Process Change</h4>
+        <p>Converted a one-time historical fix into a <strong>permanent point-of-sale data capture process</strong> — the gap never reopens going forward.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY THIS GOVERNANCE MODEL -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Workload-Governed Execution</h2>
+      <span class="cs-section-num">Why no fixed schedule</span>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-muted);line-height:1.75;margin-bottom:1rem;">This project ran as secondary, flexible work — deliberately designed to never compete with the core business for resources. A specific, numeric trigger governed when it paused and resumed.</p>
+    <div class="cs-chapter-grid">
+      <div class="cs-chapter-card">
+        <p class="cs-ch-num">The trigger</p>
+        <p class="cs-ch-title">7+ walk-in customers per day</p>
+        <p class="cs-ch-body">When daily walk-in volume crossed this threshold, digitization and outreach paused so the sales team could prioritize customers physically in front of them.</p>
+      </div>
+      <div class="cs-chapter-card">
+        <p class="cs-ch-num">The result</p>
+        <p class="cs-ch-title">63% active, 37% paused — and it still worked</p>
+        <p class="cs-ch-body">Even with over a third of the 10-month window paused for competing priorities, the active time generated enough revenue to survive a real risk of being deprioritized entirely.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORIGIN STORY -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Origin Story</h2>
+      <span class="cs-section-num">How it started</span>
+    </div>
+    <div class="cs-chapter-grid">
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 1</p><p class="cs-ch-title">A pandemic forces a pivot</p><p class="cs-ch-body">COVID and inflation slowed new product orders. Leadership decided every past customer since 1994 was a potential revenue source — repairs, alterations, referrals.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 2</p><p class="cs-ch-title">The blocker was obvious immediately</p><p class="cs-ch-body">No formal customer database had ever existed. Every sale produced only a bill. The strategy was impossible to execute without fixing this first — no trial and error needed to see it.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 3</p><p class="cs-ch-title">Two decades, two different problems</p><p class="cs-ch-body">Pre-2019 records were degrading physical paper bills. 2019+ records were unorganized digital PDFs. Two different workflows, one unified database goal.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 4</p><p class="cs-ch-title">A phased rollout, not big-bang digitization</p><p class="cs-ch-body">Verify, call, and update in one motion — combining data verification with the business outreach call avoided paying the "contact cost" twice.</p></div>
+    </div>
+  </div>
+
+  <!-- ARTIFACTS -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Project Artifacts</h2>
+      <button class="cs-expand-all" data-project="p2" onclick="toggleAll('p2')">Expand all</button>
+    </div>
+
+    <!-- ARTIFACT 1: CHARTER -->
+    <div class="cs-artifact-card" id="p2-art1">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art1')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-file-text"></i></div>
+          <div><div class="cs-artifact-name">1. Project Charter</div><div class="cs-artifact-sub">Business conversion rate, open-ended timeline</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:1rem;">Since 1994, no formal customer database had ever existed. This charter formalized a project to digitize ~17,000 historical records while enabling a direct outreach program for repair, alteration, and referral revenue.</p>
+        <div class="cs-kpi-row">
+          <div class="cs-kpi-box"><div class="cs-kpi-val">70%</div><div class="cs-kpi-lbl">Business conversion</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">Open</div><div class="cs-kpi-lbl">End date</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">3</div><div class="cs-kpi-lbl">Team size</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">$0</div><div class="cs-kpi-lbl">Capex</div></div>
+        </div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Project team</span><span class="cs-field-val">Likith (Coordinator), Sales Representative A, Sales Representative B — all performing the same verify-and-call workflow</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Authorization</span><span class="cs-field-val">Formal signed document — Managing Director, 2021</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">70% target meaning</span><span class="cs-field-val">Rate at which contacted customers converted into real business outcomes (service, alteration, referral) — not a contact-accuracy number</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Pause condition</span><span class="cs-field-val">Paused when walk-in customer traffic reached 7+ per day; resumed once volume dropped</span></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 2: STAKEHOLDER REGISTER -->
+    <div class="cs-artifact-card" id="p2-art2">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art2')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-users"></i></div>
+          <div><div class="cs-artifact-name">2. Stakeholder Register</div><div class="cs-artifact-sub">Walk-in customers as an indirect, unaware stakeholder</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Stakeholder</th><th>Power</th><th>Interest</th><th>Strategy</th></tr>
+          <tr><td>Managing Director</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Manage closely — revenue results reviewed directly</td></tr>
+          <tr><td>Likith S R Reddy (Coordinator)</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Drive & coordinate — translates strategy into execution</td></tr>
+          <tr><td>Sales Representatives (×2)</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Consult & involve — shared workload, shared targets</td></tr>
+          <tr><td>Existing customers</td><td><span class="cs-pill-sm" style="background:#F1F5F9;color:#64748B;">Low</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td>Keep informed — respectful, low-pressure calls</td></tr>
+          <tr><td>Walk-in customers</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#F1F5F9;color:#64748B;">Low</span></td><td>Monitor — volume directly triggers pause/resume</td></tr>
+        </table>
+        <div class="cs-note">Walk-in customers sit in an unusual position: low interest (unaware the project exists) but high power (their volume controls whether it runs) — influence without awareness.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 3: WBS -->
+    <div class="cs-artifact-card" id="p2-art3">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art3')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-list-tree"></i></div>
+          <div><div class="cs-artifact-name">3. Work Breakdown Structure</div><div class="cs-artifact-sub">Per-record cycle, three-outcome completion model</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-cycle-box">
+          <span class="cs-cycle-step">1. Pull bill</span><span class="cs-cycle-arrow">→</span>
+          <span class="cs-cycle-step">2. Verify number</span><span class="cs-cycle-arrow">→</span>
+          <span class="cs-cycle-step">3. Call</span><span class="cs-cycle-arrow">→</span>
+          <span class="cs-cycle-step">4. Ask need/referral</span><span class="cs-cycle-arrow">→</span>
+          <span class="cs-cycle-step">5. Update Excel</span>
+        </div>
+        <table class="cs-mini-table">
+          <tr><th>Outcome</th><th>Meaning</th></tr>
+          <tr><td>Immediate need</td><td>Service/repair/alteration request captured and routed</td></tr>
+          <tr><td>Future interest</td><td>Reachable, engaged, no current need — flagged for ongoing loop</td></tr>
+          <tr><td>Unreachable</td><td>Disconnected/unreachable — closes the conversion calculation</td></tr>
+        </table>
+        <div class="cs-note">Same cycle for both pre-2019 paper bills and 2019+ PDFs — only the source retrieval step differed. No fixed sequential phases like a DMAIC project — this was a continuous, repeating cycle.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 4: GANTT -->
+    <div class="cs-artifact-card" id="p2-art4">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art4')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-calendar"></i></div>
+          <div><div class="cs-artifact-name">4. Gantt Chart</div><div class="cs-artifact-sub">Active vs paused periods over 10 months</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">M1-2</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:100%;background:#1D9E75;"></div></div></div>
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">M3</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:100%;background:repeating-linear-gradient(45deg,#FCD34D,#FCD34D 4px,#FEF3C7 4px,#FEF3C7 8px);"></div></div></div>
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">M4-5</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:100%;background:#1D9E75;"></div></div></div>
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">M6</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:100%;background:repeating-linear-gradient(45deg,#FCD34D,#FCD34D 4px,#FEF3C7 4px,#FEF3C7 8px);"></div></div></div>
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">M7</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:100%;background:#1D9E75;"></div></div></div>
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">M8</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:100%;background:repeating-linear-gradient(45deg,#FCD34D,#FCD34D 4px,#FEF3C7 4px,#FEF3C7 8px);"></div></div></div>
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">M9-10</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:100%;background:#1D9E75;"></div></div></div>
+        <div class="cs-note"><strong>No traditional critical path.</strong> Every record cycle was independent — there was no dependency chain to slip. The real constraint was team availability, recurring pauses of 10-15 days each as members were reallocated to other priorities. Peak week: 500 records processed. The project ended naturally after 10 months once all trackable records were processed — not because a deadline arrived.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 5: RACI -->
+    <div class="cs-artifact-card" id="p2-art5">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art5')">
+        <div class="cs-cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-table"></i></div>
+          <div><div class="cs-artifact-name">5. RACI Matrix</div><div class="cs-artifact-sub">Single-owner accountability model</div></div>
+        </div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Task</th><th>Likith</th><th>Sales Rep A</th><th>Sales Rep B</th><th>MD</th></tr>
+          <tr><td>Source prep & verification</td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td></tr>
+          <tr><td>Outreach calls</td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td></tr>
+          <tr><td>Pause / resume decision</td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td></tr>
+          <tr><td>Revenue / lead reporting</td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td></tr>
+        </table>
+        <div class="cs-note">Unlike Project 1's shared accountability, Likith holds sole accountability across nearly every task — including the pause/resume decision, made independently in real time, not escalated each time.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 6: RISK REGISTER -->
+    <div class="cs-artifact-card" id="p2-art6">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art6')">
+        <div class="cs-artifact-icon"><i class="ti ti-alert-triangle"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">6. Risk Register</div><div class="cs-artifact-sub">Survival risk that actually occurred</div></div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Risk</th><th>Status</th></tr>
+          <tr><td>Unreachable contacts</td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Mitigated via community network</span></td></tr>
+          <tr><td>Negative customer reaction</td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Did not materialize</span></td></tr>
+          <tr><td>Project deprioritized as market recovered</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">Occurred — survived</span></td></tr>
+          <tr><td>Repeat customer over-contact</td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Mitigated via shared Excel</span></td></tr>
+        </table>
+        <div class="cs-note"><strong>The risk that nearly ended the project:</strong> as new orders recovered, there was real pressure to deprioritize this work. It survived on the philosophy that every client represents at least 4 leads across their lifetime — untapped potential remained even as the crisis eased.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 7: COMMUNICATION PLAN -->
+    <div class="cs-artifact-card" id="p2-art7">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art7')">
+        <div class="cs-artifact-icon"><i class="ti ti-message-circle"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">7. Communication Plan</div><div class="cs-artifact-sub">Daily verbal + written pre-work estimates</div></div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-field-row"><span class="cs-field-lbl">MD updates</span><span class="cs-field-val">Daily verbal + written pre-work estimate (volume, projected value) — forecasting, not just reporting</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Team coordination</span><span class="cs-field-val">Daily check-ins to coordinate calls and avoid repeat-customer contact</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Pause communication</span><span class="cs-field-val">Explicit, stated directly to the team — not left to informal drift</span></div>
+        <div class="cs-note">More structured than Project 1's purely verbal model — money was directly at stake, which raised the reporting bar.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 8: COST BASELINE -->
+    <div class="cs-artifact-card" id="p2-art8">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art8')">
+        <div class="cs-artifact-icon"><i class="ti ti-coin"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">8. Cost Baseline</div><div class="cs-artifact-sub">$0 spend, up to 70% of turnover</div></div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+          <div class="cs-donut-mini"><div class="cs-cs-donut-mini-hole">63%</div></div>
+          <div style="font-size:12px;color:var(--text-muted);">
+            <div style="margin-bottom:4px;"><span style="display:inline-block;width:10px;height:10px;background:#1D9E75;border-radius:2px;margin-right:6px;"></span>Active — 63%</div>
+            <div><span style="display:inline-block;width:10px;height:10px;background:#FCD34D;border-radius:2px;margin-right:6px;"></span>Paused — 37%</div>
+          </div>
+        </div>
+        <div class="cs-note">Zero additional cost — existing staff time, Excel, and phones only. Even with 37% of the timeline paused, the active portion generated up to 70% of company turnover at peak.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 9: CHANGE LOG -->
+    <div class="cs-artifact-card" id="p2-art9">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art9')">
+        <div class="cs-artifact-icon"><i class="ti ti-git-pull-request"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">9. Change Log</div><div class="cs-artifact-sub">A permanent process change, not a scope tweak</div></div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-field-row"><span class="cs-field-lbl">CR-001</span><span class="cs-field-val">New customers updated at point of sale going forward — a permanent change to how the company captures data, not just a historical fix</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">CR-002</span><span class="cs-field-val">Project continuation justified despite market recovery — based on "every client has 4 leads in a lifetime" philosophy, no formal change request filed</span></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 10: LESSONS LEARNED -->
+    <div class="cs-artifact-card" id="p2-art10">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art10')">
+        <div class="cs-artifact-icon"><i class="ti ti-bulb"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">10. Lessons Learned</div><div class="cs-artifact-sub">Honest reflection</div></div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-story-mini"><h5>What I'd do differently</h5><p>Push for point-of-sale data capture from day one, instead of waiting for results to justify the change mid-project.</p></div>
+        <div class="cs-story-mini"><h5>What surprised me</h5><p>The scale of revenue sitting untapped in 27 years of past customers — at peak, up to 70% of company turnover.</p></div>
+        <div class="cs-story-mini"><h5>What I'm most proud of</h5><p>Diagnosing that the entire revenue-recovery strategy was blocked on a database that never existed — before wasting time trying to execute it.</p></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 11: DASHBOARD -->
+    <div class="cs-artifact-card" id="p2-art11">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p2-art11')">
+        <div class="cs-artifact-icon"><i class="ti ti-layout-dashboard"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">11. Project Dashboard</div><div class="cs-artifact-sub">Final summary</div></div>
+        <i class="ti ti-cs-chevron-down chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-kpi-row">
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">Extended</div><div class="cs-kpi-lbl">Scope</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#92400E;">37% paused</div><div class="cs-kpi-lbl">Schedule</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">$0</div><div class="cs-kpi-lbl">Cost</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">~70%</div><div class="cs-kpi-lbl">Peak revenue</div></div>
+        </div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Final status</span><span class="cs-field-val">Project closed — successful. All 11 artifacts complete. Process change made permanent.</span></div>
+      </div>
+    </div>
+
+  </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+<div class="case-study-panel" id="case-p3">
+        <div class="case-study-inner">
+<!-- BUSINESS IMPACT -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Business Impact</h2>
+      <span class="cs-section-num">Quantitative proof</span>
+    </div>
+    <div class="cs-impact-grid">
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-route"></i></div>
+        <h4>Logistics Gap Closed</h4>
+        <p>Eliminated <strong>4 full days of transit time</strong> for 5 of 8 categories by sourcing closer to Branches B and C.</p>
+      </div>
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-currency-dollar"></i></div>
+        <h4>Cost Reduction</h4>
+        <p>Achieved <strong>8–12% blended cost reduction</strong> across the project against a 10–15% initial target — an honest, explainable result.</p>
+      </div>
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-scale"></i></div>
+        <h4>Disciplined Judgment</h4>
+        <p>Recommended <strong>retaining the original vendor for 3 of 8 categories</strong> when localization would have raised total cost — knowing when not to act.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GOLDEN TRIANGLE -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>The Golden Triangle Problem</h2>
+      <span class="cs-section-num">Why this needed a PM, not just procurement</span>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-muted);line-height:1.75;margin-bottom:1rem;">Three branches, equidistant from each other, all sourcing from a single vendor market that happened to sit next to only one of them. A structural inefficiency, not a supplier failure.</p>
+    <div class="cs-chapter-grid">
+      <div class="cs-chapter-card">
+        <p class="cs-ch-num">The mandate</p>
+        <p class="cs-ch-title">"Find the nearest ones"</p>
+        <p class="cs-ch-body">The MD identified the cost and time gap and gave a direct, simple instruction — find vendors closer to Branches B and C, across 8 material and service categories.</p>
+      </div>
+      <div class="cs-chapter-card">
+        <p class="cs-ch-num">The complexity hidden inside</p>
+        <p class="cs-ch-title">A multi-criteria, multi-branch optimization problem</p>
+        <p class="cs-ch-body">A simple instruction concealed real complexity — evaluating vendors on quality, delivery, and price simultaneously, across 8 categories, at 2 branches, in parallel.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORIGIN STORY -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Origin Story</h2>
+      <span class="cs-section-num">How it started</span>
+    </div>
+    <div class="cs-chapter-grid">
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 1</p><p class="cs-ch-title">An accidental geographic advantage</p><p class="cs-ch-body">3 branches, equidistant in a golden triangle — but only one happened to sit next to the company's single vendor market. The other two inherited the cost.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 2</p><p class="cs-ch-title">The MD's direct mandate</p><p class="cs-ch-body">"Find the nearest ones." A proximity-sourcing project across 8 categories — steel, hydraulics, tyres, axle/hub, hinges, paint, bending zones, blades.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 3</p><p class="cs-ch-title">Daily travel made possible by geometry</p><p class="cs-ch-body">Because A, B, and C were equidistant, daily round-trip travel was feasible — turning a 3-branch logistics challenge into a manageable routine.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 4</p><p class="cs-ch-title">Not every category could localize</p><p class="cs-ch-body">5 of 8 categories found viable local vendors. 3 didn't have enough local demand to offer competitive terms — forcing a harder, more honest decision.</p></div>
+    </div>
+  </div>
+
+  <!-- ARTIFACTS -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Project Artifacts</h2>
+      <button class="cs-expand-all" data-project="p3" onclick="toggleAll('p3')">Expand all</button>
+    </div>
+
+    <!-- ARTIFACT 1: CHARTER -->
+    <div class="cs-artifact-card" id="p3-art1">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art1')">
+        <div class="cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-file-text"></i></div>
+          <div><div class="cs-artifact-name">1. Project Charter</div><div class="cs-artifact-sub">3-branch scope, 10-15% initial target</div></div>
+        </div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:1rem;">Nandhi Shree Engineering Works operates 3 branches in a golden-triangle geographic loop, but sourced exclusively from a single vendor market co-located with only one branch. This charter formalized a project to find proximate vendor alternatives for Branches B and C across 8 categories.</p>
+        <div class="cs-kpi-row">
+          <div class="cs-kpi-box"><div class="cs-kpi-val">10-15%</div><div class="cs-kpi-lbl">Initial target</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">4mo</div><div class="cs-kpi-lbl">Duration</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">4</div><div class="cs-kpi-lbl">Team size</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">8</div><div class="cs-kpi-lbl">Categories</div></div>
+        </div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Project team</span><span class="cs-field-val">Likith (Coordinator, on-site travel), Procurement Rep, Quality Rep, Production Rep</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Authorization</span><span class="cs-field-val">Formally signed — Managing Director</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Scope</span><span class="cs-field-val">Steel, Hydraulics, Tyres, Axle sets/Hub, Hinges, Paint, Bending zones (fabrication), Blades</span></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 2: STAKEHOLDER REGISTER -->
+    <div class="cs-artifact-card" id="p3-art2">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art2')">
+        <div class="cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-users"></i></div>
+          <div><div class="cs-artifact-name">2. Stakeholder Register</div><div class="cs-artifact-sub">Candidate vendors and existing vendor mapped</div></div>
+        </div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Stakeholder</th><th>Power</th><th>Interest</th><th>Strategy</th></tr>
+          <tr><td>Managing Director</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Manage closely — direct oversight, no branch manager layer</td></tr>
+          <tr><td>Likith S R Reddy</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Drive & coordinate — sole on-site sourcing authority</td></tr>
+          <tr><td>Procurement/Quality/Production reps</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td>Consult & involve — technical evaluation</td></tr>
+          <tr><td>Candidate vendors</td><td><span class="cs-pill-sm" style="background:#F1F5F9;color:#64748B;">Low</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Consult & involve — scorecard qualification</td></tr>
+          <tr><td>Existing single-source vendor</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td>Keep informed — relationship preserved, kept unaware of evaluation</td></tr>
+        </table>
+        <div class="cs-note">Existing vendor had no visibility into Branch B/C operations — discretion was structural, not a managed cover story.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 3: WBS -->
+    <div class="cs-artifact-card" id="p3-art3">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art3')">
+        <div class="cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-list-tree"></i></div>
+          <div><div class="cs-artifact-name">3. Work Breakdown Structure</div><div class="cs-artifact-sub">5 of 8 categories localized</div></div>
+        </div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Category</th><th>Outcome</th><th>Why</th></tr>
+          <tr><td>Steel, Tyres, Hinges, Paint, Bending zones</td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Localized (5)</span></td><td>Sufficient local demand for competitive terms</td></tr>
+          <tr><td>Hydraulics, Axle/Hub, Blades</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">Retained original (3)</span></td><td>Low local demand — pre-ordering would raise cost</td></tr>
+        </table>
+        <div class="cs-note">Both branches and all 8 categories worked concurrently — not sequenced. Process: identify → qualify/audit (quality, delivery, background) → trial order & economics check → decide.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 4: GANTT -->
+    <div class="cs-artifact-card" id="p3-art4">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art4')">
+        <div class="cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-calendar"></i></div>
+          <div><div class="cs-artifact-name">4. Gantt Chart</div><div class="cs-artifact-sub">Daily equidistant travel, multi-criteria critical path</div></div>
+        </div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">Fast (5 cat.)</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:50%;background:#1D9E75;"></div></div></div>
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">Extended (3 cat.)</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:95%;background:#EF9F27;"></div></div></div>
+        <div class="cs-note"><strong>No traditional logistics critical path</strong> — equidistant branches made daily travel easy. The real bottleneck was multi-criteria vendor evaluation (quality + delivery + price scored together), not travel time. The 3 retained categories took longest because real negotiation with the original vendor was attempted before accepting non-localization.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 5: RACI -->
+    <div class="cs-artifact-card" id="p3-art5">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art5')">
+        <div class="cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-table"></i></div>
+          <div><div class="cs-artifact-name">5. RACI Matrix</div><div class="cs-artifact-sub">Sole travel authority, MD escalation for retentions</div></div>
+        </div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Task</th><th>Likith</th><th>Reps</th><th>MD</th></tr>
+          <tr><td>Branch travel & scouting</td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td></tr>
+          <tr><td>Localize decision (5 cat.)</td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#FEF3C7;color:#92400E;">C</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td></tr>
+          <tr><td>Retain vendor decision (3 cat.)</td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td></tr>
+        </table>
+        <div class="cs-note">A deliberate escalation point: localizing successfully was Likith's own call to make. Choosing NOT to localize required explicit MD sign-off — recognizing which decisions belong at which level.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 6: RISK REGISTER -->
+    <div class="cs-artifact-card" id="p3-art6">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art6')">
+        <div class="cs-artifact-icon"><i class="ti ti-alert-triangle"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">6. Risk Register</div><div class="cs-artifact-sub">Post-onboarding quality monitoring</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Risk</th><th>Status</th></tr>
+          <tr><td>Quality drift in new vendors post-onboarding</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">Occurred — managed</span></td></tr>
+          <tr><td>Existing vendor reacting to evaluation</td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">Did not materialize</span></td></tr>
+          <tr><td>Project rhythm disrupted by demand fluctuation</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">Occurred — managed</span></td></tr>
+          <tr><td>Low local demand making categories uneconomical</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">Occurred — managed</span></td></tr>
+        </table>
+        <div class="cs-note">Discretion with the existing vendor was structural — they had no visibility into Branch B/C operations, removing an entire risk category before it could surface.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 7: COMMUNICATION PLAN -->
+    <div class="cs-artifact-card" id="p3-art7">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art7')">
+        <div class="cs-artifact-icon"><i class="ti ti-message-circle"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">7. Communication Plan</div><div class="cs-artifact-sub">Weekly MD, twice-weekly team cadence</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-field-row"><span class="cs-field-lbl">MD updates</span><span class="cs-field-val">Weekly — call + face-to-face, less frequent than colocated projects due to travel</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Team coordination</span><span class="cs-field-val">Twice weekly — call + in-person, syncing audits and trial order feedback</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Existing vendor</span><span class="cs-field-val">Standard ordering channel only — no change, no special communication needed</span></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 8: COST BASELINE -->
+    <div class="cs-artifact-card" id="p3-art8">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art8')">
+        <div class="cs-artifact-icon"><i class="ti ti-coin"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">8. Cost Baseline</div><div class="cs-artifact-sub">8-12% achieved vs 10-15% target</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-kpi-row">
+          <div class="cs-kpi-box"><div class="cs-kpi-val">10-15%</div><div class="cs-kpi-lbl">Target</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">8-12%</div><div class="cs-kpi-lbl">Achieved</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">5/8</div><div class="cs-kpi-lbl">Contributing</div></div>
+        </div>
+        <div class="cs-note">A blended, project-wide target — not per-category. With only 5 of 8 categories contributing savings, 8-12% blended is a credible, explainable result. Travel cost excluded — it was a pre-existing business cost, not incremental to this project. The 3 retained categories saw no price change, positive or negative.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 9: CHANGE LOG -->
+    <div class="cs-artifact-card" id="p3-art9">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art9')">
+        <div class="cs-artifact-icon"><i class="ti ti-git-pull-request"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">9. Change Log</div><div class="cs-artifact-sub">3 MD-approved retention decisions</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-field-row"><span class="cs-field-lbl">CR-001 to 003</span><span class="cs-field-val">Retain original vendor for Hydraulics, Axle/Hub, and Blades — each individually approved by the MD due to insufficient local demand for competitive terms</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Scope/timeline</span><span class="cs-field-val">No changes — all 8 categories defined from day one, 4-month duration held throughout</span></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 10: LESSONS LEARNED -->
+    <div class="cs-artifact-card" id="p3-art10">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art10')">
+        <div class="cs-artifact-icon"><i class="ti ti-bulb"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">10. Lessons Learned</div><div class="cs-artifact-sub">Honest reflection</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-story-mini"><h5>What I'd do differently</h5><p>Test local demand viability earlier, before investing in full vendor qualification audits.</p></div>
+        <div class="cs-story-mini"><h5>What surprised me</h5><p>Geography solved the travel problem perfectly — but made the harder problem of multi-criteria vendor evaluation more visible, not less.</p></div>
+        <div class="cs-story-mini"><h5>What I'm most proud of</h5><p>Recommending against localization for 3 categories when the numbers said so — knowing when not to switch is as valuable as knowing when to.</p></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 11: DASHBOARD -->
+    <div class="cs-artifact-card" id="p3-art11">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p3-art11')">
+        <div class="cs-artifact-icon"><i class="ti ti-layout-dashboard"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">11. Project Dashboard</div><div class="cs-artifact-sub">Final summary</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-kpi-row">
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">Stable</div><div class="cs-kpi-lbl">Scope</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#92400E;">8-12%</div><div class="cs-kpi-lbl">Cost (vs 10-15%)</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#92400E;">5/8</div><div class="cs-kpi-lbl">Localized</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">4mo</div><div class="cs-kpi-lbl">On schedule</div></div>
+        </div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Final status</span><span class="cs-field-val">Project closed — successful. All 11 artifacts complete, 3 categories honestly retained with MD approval.</span></div>
+      </div>
+    </div>
+
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+<div class="case-study-panel" id="case-p4">
+        <div class="case-study-inner">
+<!-- BUSINESS IMPACT -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Business Impact</h2>
+      <span class="cs-section-num">Quantitative proof</span>
+    </div>
+    <div class="cs-impact-grid">
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-stack-2"></i></div>
+        <h4>Operational Scale</h4>
+        <p>Delivered <strong>250+ individually specified builds</strong> across 6 product lines — a continuous operation, not a single deliverable.</p>
+      </div>
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-gauge"></i></div>
+        <h4>Reliable Delivery</h4>
+        <p>Sustained an <strong>88% on-time delivery rate</strong> across a hybrid build strategy spanning fast-turnaround and fully custom products.</p>
+      </div>
+      <div class="cs-impact-card">
+        <div class="cs-impact-icon"><i class="ti ti-chart-line"></i></div>
+        <h4>Profitability Insight</h4>
+        <p>Identified that the <strong>fastest, most standardized product line was also the most profitable</strong> — guiding capacity allocation with data, not assumption.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HYBRID BUILD STRATEGY -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Three Build Strategies, One Operation</h2>
+      <span class="cs-section-num">Why this needed a PM, not just a production line</span>
+    </div>
+    <p style="font-size:13.5px;color:var(--text-muted);line-height:1.75;margin-bottom:1rem;">Six product lines, three fundamentally different manufacturing strategies — each matched to the realities of that product's demand and customization needs.</p>
+    <div class="cs-chapter-grid">
+      <div class="cs-chapter-card">
+        <p class="cs-ch-num">Tankers & trolleys</p>
+        <p class="cs-ch-title">40/60 hybrid build</p>
+        <p class="cs-ch-body">Upper structure pre-built to general spec before any order exists. On order, the remaining 60% — bottom assembly and final paint — completes quickly.</p>
+      </div>
+      <div class="cs-chapter-card">
+        <p class="cs-ch-num">Blades & cultivators</p>
+        <p class="cs-ch-title">90/10 make-to-stock</p>
+        <p class="cs-ch-body">Built 100% complete in advance to standard sizes. 90% of clients buy as-is; only 10% need custom adjustment.</p>
+      </div>
+      <div class="cs-chapter-card">
+        <p class="cs-ch-num">Truck builds</p>
+        <p class="cs-ch-title">Full build-to-order</p>
+        <p class="cs-ch-body">No pre-building. Specifications locked with the client first, then fabrication starts entirely from scratch.</p>
+      </div>
+      <div class="cs-chapter-card">
+        <p class="cs-ch-num">The connection back to Project 1</p>
+        <p class="cs-ch-title">Quality discipline carried forward</p>
+        <p class="cs-ch-body">Component-level continuous quality checks — adapted directly from the root cause discipline built in Production Process Optimization — became permanent practice here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORIGIN STORY -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Origin Story</h2>
+      <span class="cs-section-num">How this role evolved</span>
+    </div>
+    <div class="cs-chapter-grid">
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 1</p><p class="cs-ch-title">From Project Coordinator to Manufacturing Project Manager</p><p class="cs-ch-body">This role grew naturally out of the Project Coordinator position over time — expanding from coordinating specific initiatives to owning the full lifecycle of the company's core manufacturing output.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 2</p><p class="cs-ch-title">250+ products, not one project</p><p class="cs-ch-body">Each build individually specified across 6 product lines, manufactured continuously across years — water tankers, tractor trolleys, cultivators, twine blades, truck body builds, truck tanker builds.</p></div>
+      <div class="cs-chapter-card"><p class="cs-ch-num">Chapter 3</p><p class="cs-ch-title">Running the core business while driving three other initiatives</p><p class="cs-ch-body">This operation never paused while Production Process Optimization, Customer Data Digitization, and Vendor Diversification were each identified, scoped, and executed alongside it.</p></div>
+    </div>
+  </div>
+
+  <!-- ARTIFACTS -->
+  <div class="cs-section-block">
+    <div class="cs-section-head">
+      <h2>Project Artifacts</h2>
+      <button class="cs-expand-all" data-project="p4" onclick="toggleAll('p4')">Expand all</button>
+    </div>
+
+    <!-- ARTIFACT 1: CHARTER -->
+    <div class="cs-artifact-card" id="p4-art1">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art1')">
+        <div class="cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-file-text"></i></div>
+          <div><div class="cs-artifact-name">1. Project Charter</div><div class="cs-artifact-sub">Ongoing mandate, hybrid build strategy</div></div>
+        </div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.7;margin-bottom:1rem;">As Manufacturing Project Manager, ongoing responsibility for the full lifecycle of every custom equipment order — from specification through fabrication, quality acceptance, and delivery — across 6 product lines, running continuously with no fixed end date.</p>
+        <div class="cs-kpi-row">
+          <div class="cs-kpi-box"><div class="cs-kpi-val">250+</div><div class="cs-kpi-lbl">Products</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">6</div><div class="cs-kpi-lbl">Product lines</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">14</div><div class="cs-kpi-lbl">Permanent staff</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val">+4</div><div class="cs-kpi-lbl">Contractual</div></div>
+        </div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Build strategy</span><span class="cs-field-val">40/60 hybrid (tankers/trolleys), 90/10 make-to-stock (blades/cultivators), full build-to-order (truck builds)</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">General spec owner</span><span class="cs-field-val">Managing Director determines the pre-built general specification</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Quality standard</span><span class="cs-field-val">Formal client acceptance and testing at each build phase, not only at final delivery</span></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 2: STAKEHOLDER REGISTER -->
+    <div class="cs-artifact-card" id="p4-art2">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art2')">
+        <div class="cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-users"></i></div>
+          <div><div class="cs-artifact-name">2. Stakeholder Register</div><div class="cs-artifact-sub">14-person team structure, high-influence clients</div></div>
+        </div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Stakeholder</th><th>Power</th><th>Interest</th><th>Strategy</th></tr>
+          <tr><td>Managing Director</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Manage closely — more hands-on than Projects 1-3, reviews every order</td></tr>
+          <tr><td>Likith S R Reddy</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Drive & coordinate — daily operational ownership</td></tr>
+          <tr><td>Clients (new & repeat)</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">High</span></td><td>Manage closely — every client high-stakes regardless of repeat status</td></tr>
+          <tr><td>Welders (4) & Fitters (3)</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td>Consult & involve — core fabrication execution</td></tr>
+          <tr><td>Painters (4) & Support (3)</td><td><span class="cs-pill-sm" style="background:#F1F5F9;color:#64748B;">Low</span></td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Med</span></td><td>Keep informed — finishing and logistics support</td></tr>
+        </table>
+        <div class="cs-note">Both new and repeat clients treated with equally high attention — phase-by-phase acceptance keeps every client engaged throughout the build.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 3: WBS -->
+    <div class="cs-artifact-card" id="p4-art3">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art3')">
+        <div class="cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-list-tree"></i></div>
+          <div><div class="cs-artifact-name">3. Work Breakdown Structure</div><div class="cs-artifact-sub">Three build paths, component-level quality gates</div></div>
+        </div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Product group</th><th>Strategy</th><th>Pre-built %</th></tr>
+          <tr><td>Tankers & trolleys</td><td>Hybrid</td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">40%</span></td></tr>
+          <tr><td>Blades & cultivators</td><td>Make-to-stock</td><td><span class="cs-pill-sm" style="background:#DCFCE7;color:#166534;">90%</span></td></tr>
+          <tr><td>Truck builds</td><td>Build-to-order</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">0%</span></td></tr>
+        </table>
+        <div class="cs-note">Quality acceptance is continuous and component-level — each component checked before moving to the next phase, not a single end-of-line inspection.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 4: GANTT -->
+    <div class="cs-artifact-card" id="p4-art4">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art4')">
+        <div class="cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-calendar"></i></div>
+          <div><div class="cs-artifact-name">4. Gantt Chart</div><div class="cs-artifact-sub">Turnaround time by product line, 88% on-time rate</div></div>
+        </div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">Water tanker</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:25%;background:#1D9E75;"></div></div></div>
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">Tractor trolley</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:35%;background:#378ADD;"></div></div></div>
+        <div class="cs-gantt-bar-row"><span class="cs-gantt-bar-lbl">Truck builds</span><div class="cs-gantt-bar-track"><div class="cs-gantt-bar-fill" style="width:90%;background:#EF9F27;"></div></div></div>
+        <div class="cs-note">Tanker: 5-7 days (4 workers). Trolley: 9 days. Truck builds: 14-23 days, the widest range, reflecting genuine custom complexity. 4 builds typically run concurrently. On-time delivery rate: 88%, with root causes traced in the Risk Register.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 5: RACI -->
+    <div class="cs-artifact-card" id="p4-art5">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art5')">
+        <div class="cs-artifact-toggle-left">
+          <div class="cs-artifact-icon"><i class="ti ti-table"></i></div>
+          <div><div class="cs-artifact-name">5. RACI Matrix</div><div class="cs-artifact-sub">Dual accountability to client — coordinator and MD</div></div>
+        </div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Task</th><th>Fab team</th><th>Likith</th><th>MD</th><th>Client</th></tr>
+          <tr><td>Fast/custom path decision</td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td></tr>
+          <tr><td>Order review/approval</td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#FEF3C7;color:#92400E;">C</span></td></tr>
+          <tr><td>On-time delivery commitment</td><td><span class="cs-raci-key" style="background:#DCFCE7;color:#166534;">R</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#FEE2E2;color:#991B1B;">A</span></td><td><span class="cs-raci-key" style="background:#DBEAFE;color:#1E40AF;">I</span></td></tr>
+        </table>
+        <div class="cs-note">Both Likith and the MD are independently Accountable to the client on delivery commitments — a dual-accountability model reflecting how seriously this core revenue line is treated, distinct from the single-owner models in Projects 2 and 3.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 6: RISK REGISTER -->
+    <div class="cs-artifact-card" id="p4-art6">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art6')">
+        <div class="cs-artifact-icon"><i class="ti ti-alert-triangle"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">6. Risk Register</div><div class="cs-artifact-sub">Truck builds drive 55% of missed deliveries</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Risk</th><th>Status</th></tr>
+          <tr><td>External supplier dependencies (truck builds)</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">Ongoing — largest driver</span></td></tr>
+          <tr><td>Wrong products from suppliers</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Ongoing</span></td></tr>
+          <tr><td>Electricity outages</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Ongoing</span></td></tr>
+          <tr><td>Niche skilled contractual staff scarcity</td><td><span class="cs-pill-sm" style="background:#FEE2E2;color:#991B1B;">Structural, ongoing</span></td></tr>
+          <tr><td>Pre-built inventory not matching demand</td><td><span class="cs-pill-sm" style="background:#FEF3C7;color:#92400E;">Ongoing</span></td></tr>
+        </table>
+        <div class="cs-note">Truck builds account for roughly 55% of all missed delivery instances — directly explaining the gap between the 88% blended rate and near-100% reliability on simpler product lines.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 7: COMMUNICATION PLAN -->
+    <div class="cs-artifact-card" id="p4-art7">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art7')">
+        <div class="cs-artifact-icon"><i class="ti ti-message-circle"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">7. Communication Plan</div><div class="cs-artifact-sub">40/80/D-1 client checkpoints</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-field-row"><span class="cs-field-lbl">Client updates</span><span class="cs-field-val">3 fixed checkpoints — 40% progress, 80% progress, delivery confirmation 1 day prior</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Team standups</span><span class="cs-field-val">Twice daily — morning plan (10-15 min) + end-of-day completion and material status review</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">MD review</span><span class="cs-field-val">Every single order, not just high-value or custom ones</span></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 8: COST BASELINE -->
+    <div class="cs-artifact-card" id="p4-art8">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art8')">
+        <div class="cs-artifact-icon"><i class="ti ti-coin"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">8. Cost Baseline</div><div class="cs-artifact-sub">Tankers most profitable, ahead of custom builds</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <table class="cs-mini-table">
+          <tr><th>Rank</th><th>Product line</th></tr>
+          <tr><td>1</td><td>Water tankers (most profitable)</td></tr>
+          <tr><td>2</td><td>Tractor trolleys</td></tr>
+          <tr><td>3</td><td>Truck/tanker builds</td></tr>
+          <tr><td>4</td><td>Cultivators</td></tr>
+        </table>
+        <div class="cs-note">A counterintuitive pattern: the fastest, most standardized product is also the most profitable — while the most complex, custom line (truck builds) ranks third despite higher attention and risk.</div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 9: CHANGE LOG -->
+    <div class="cs-artifact-card" id="p4-art9">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art9')">
+        <div class="cs-artifact-icon"><i class="ti ti-git-pull-request"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">9. Change Log</div><div class="cs-artifact-sub">Project 1's discipline carried into daily operations</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-field-row"><span class="cs-field-lbl">CR-001</span><span class="cs-field-val">Component-level continuous quality checks introduced — adapted directly from Production Process Optimization's root cause discipline</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">CR-002</span><span class="cs-field-val">Buffer time and backup suppliers attempted for truck build delays — reduced but did not eliminate the risk</span></div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Pre-build ratios</span><span class="cs-field-val">40/60 and 90/10 splits unchanged — validated as correct by sustained results</span></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 10: LESSONS LEARNED -->
+    <div class="cs-artifact-card" id="p4-art10">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art10')">
+        <div class="cs-artifact-icon"><i class="ti ti-bulb"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">10. Lessons Learned</div><div class="cs-artifact-sub">Honest reflection</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-story-mini"><h5>What I'd do differently</h5><p>Push earlier for a strategic conversation about truck build capacity allocation, rather than only mitigating the same recurring risk order after order.</p></div>
+        <div class="cs-story-mini"><h5>What surprised me</h5><p>The simplest, fastest product line (tankers) was also the most profitable — complexity didn't earn the premium I expected.</p></div>
+        <div class="cs-story-mini"><h5>What I'm most proud of</h5><p>Carrying the quality discipline from a 5-month side project into how 250+ products get built every day. The improvement projects became part of the real job.</p></div>
+      </div>
+    </div>
+
+    <!-- ARTIFACT 11: DASHBOARD -->
+    <div class="cs-artifact-card" id="p4-art11">
+      <button class="cs-artifact-toggle" onclick="toggleArtifact('p4-art11')">
+        <div class="cs-artifact-icon"><i class="ti ti-layout-dashboard"></i></div>
+        <div style="flex:1;"><div class="cs-artifact-name">11. Project Dashboard</div><div class="cs-artifact-sub">Final summary — full portfolio complete</div></div>
+        <i class="ti ti-chevron-down cs-chevron"></i>
+      </button>
+      <div class="cs-artifact-body">
+        <div class="cs-kpi-row">
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">Validated</div><div class="cs-kpi-lbl">Build strategy</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#92400E;">88%</div><div class="cs-kpi-lbl">On-time delivery</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">250+</div><div class="cs-kpi-lbl">Products delivered</div></div>
+          <div class="cs-kpi-box"><div class="cs-kpi-val" style="color:#166534;">#1</div><div class="cs-kpi-lbl">Tanker profitability</div></div>
+        </div>
+        <div class="cs-field-row"><span class="cs-field-lbl">Final status</span><span class="cs-field-val">Ongoing — operating successfully. All 11 artifacts complete. Full 4-project portfolio complete: 44 artifacts total.</span></div>
+      </div>
+    </div>
+
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-inner">
+    <p class="section-eyebrow">Skills & tools</p>
+    <h2 class="section-title">PM knowledge across tools, methodologies, and domains</h2>
+    <div class="gold-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4><i class="ti ti-git-branch"></i> Methodologies</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Waterfall</span>
+          <span class="skill-tag">Agile</span>
+          <span class="skill-tag">Hybrid</span>
+          <span class="skill-tag">DMAIC</span>
+          <span class="skill-tag">Lean Six Sigma</span>
+          <span class="skill-tag">Scrum</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4><i class="ti ti-tool"></i> PM tools</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Asana</span>
+          <span class="skill-tag">ClickUp</span>
+          <span class="skill-tag">Monday.com</span>
+          <span class="skill-tag">Trello</span>
+          <span class="skill-tag">MS Project</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4><i class="ti ti-file-description"></i> PM artifacts</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Project charter</span>
+          <span class="skill-tag">WBS</span>
+          <span class="skill-tag">Gantt chart</span>
+          <span class="skill-tag">RACI matrix</span>
+          <span class="skill-tag">Risk register</span>
+          <span class="skill-tag">Stakeholder register</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4><i class="ti ti-chart-dots"></i> Data & analysis</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Google Sheets</span>
+          <span class="skill-tag">Google Forms</span>
+          <span class="skill-tag">OEE analysis</span>
+          <span class="skill-tag">Root cause analysis</span>
+          <span class="skill-tag">Fishbone diagram</span>
+          <span class="skill-tag">5-Why</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4><i class="ti ti-building-factory"></i> Domain expertise</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Manufacturing</span>
+          <span class="skill-tag">Supply chain</span>
+          <span class="skill-tag">Operations</span>
+          <span class="skill-tag">Process improvement</span>
+          <span class="skill-tag">Vendor management</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4><i class="ti ti-users"></i> Leadership</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Stakeholder management</span>
+          <span class="skill-tag">Change management</span>
+          <span class="skill-tag">Influence w/o authority</span>
+          <span class="skill-tag">Cross-functional teams</span>
+          <span class="skill-tag">Conflict resolution</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section" style="background:var(--gray-50);" id="certifications">
+  <div class="section-inner">
+    <p class="section-eyebrow">Education & Certifications</p>
+    <h2 class="section-title">Credentials that back the experience</h2>
+    <div class="gold-divider"></div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-award"></i></div>
+        <div class="cert-info">
+          <h4>Project Management Professional (PMP)</h4>
+          <p>Project Management Institute (PMI)</p>
+          <span class="cert-badge cert-done">Completed</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-certificate"></i></div>
+        <div class="cert-info">
+          <h4>Google Project Management Certificate</h4>
+          <p>Google Career Certificates</p>
+          <span class="cert-badge cert-done">Completed</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-chart-dots-3"></i></div>
+        <div class="cert-info">
+          <h4>Post-Baccalaureate Certificate in Data Science</h4>
+          <p>Graduate-level data science coursework</p>
+          <span class="cert-badge cert-done">Completed</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-school"></i></div>
+        <div class="cert-info">
+          <h4>Master's in Engineering Management</h4>
+          <p>Graduate degree combining engineering and management coursework</p>
+          <span class="cert-badge cert-done">Completed</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-building-factory-2"></i></div>
+        <div class="cert-info">
+          <h4>Bachelor of Engineering, Mechanical Engineering</h4>
+          <p>New Horizon College of Engineering, Bangalore</p>
+          <span class="cert-badge cert-done">Completed</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="ti ti-cloud"></i></div>
+        <div class="cert-info">
+          <h4>DATA 604 — Cloud & Infrastructure</h4>
+          <p>Graduate coursework · Cloud vs on-premise infrastructure analysis · Team project</p>
+          <span class="cert-badge cert-done">Completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="section-inner">
+    <p class="section-eyebrow" style="color:var(--gold);">Get in touch</p>
+    <h2 class="section-title">Open to PM and coordinator roles</h2>
+    <div class="gold-divider"></div>
+    <p class="section-sub">If you're looking for a PM who initiates, documents, and delivers — let's talk.</p>
+    <div class="contact-grid" style="grid-template-columns: 1fr; max-width: 480px;">
+      <div class="contact-info">
+        <p>I'm actively seeking Project Manager and Project Coordinator roles. I bring real project experience, full PMBOK lifecycle documentation, and a track record of delivering outcomes that stick.</p>
+        <div class="contact-links">
+          <a href="https://linkedin.com" class="contact-link"><i class="ti ti-brand-linkedin"></i> Connect on LinkedIn</a>
+          <a href="mailto:likithsomaramareddy@gmail.com" class="contact-link"><i class="ti ti-mail"></i> likithsomaramareddy@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Likith Soma Rama Reddy · PMP Certified Project Management Professional · Built project by project</p>
+</footer>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<script>
+function toggleCaseStudy(panelId) {
+  const panel = document.getElementById(panelId);
+  const chevron = document.getElementById('chevron-' + panelId);
+  const isOpen = panel.classList.contains('open');
+  if (isOpen) {
+    panel.classList.remove('open');
+    panel.style.maxHeight = null;
+    if (chevron) chevron.style.transform = 'rotate(0deg)';
+  } else {
+    panel.classList.add('open');
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+    if (chevron) chevron.style.transform = 'rotate(180deg)';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+function openCaseStudy(panelId) {
+  // Close any other open panel below the grid first
+  document.querySelectorAll('#case-studies-area .case-study-panel').forEach(p => {
+    if (p.id !== panelId) {
+      p.classList.remove('open');
+      p.style.maxHeight = null;
+    }
+  });
+  const panel = document.getElementById(panelId);
+  if (!panel) return;
+  panel.classList.add('open');
+  panel.style.maxHeight = panel.scrollHeight + 'px';
+  setTimeout(() => {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 50);
+}
+
+// If the page loads with a #case-pN hash (e.g. opened in a new tab from a Learn More link),
+// automatically expand that case study and jump straight to it.
+function openCaseStudyFromHash() {
+  const hash = window.location.hash.replace('#', '');
+  if (hash.startsWith('case-p')) {
+    const panel = document.getElementById(hash);
+    if (panel) {
+      panel.classList.add('open');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      // Jump instantly (not smooth) on initial load so the new tab opens directly at the case study
+      panel.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  }
+}
+window.addEventListener('DOMContentLoaded', openCaseStudyFromHash);
+window.addEventListener('hashchange', openCaseStudyFromHash);
+
+function toggleArtifact(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.classList.toggle('open');
+    // Recalculate the containing case-study panel's max-height
+    const panel = el.closest('.case-study-panel');
+    if (panel && panel.classList.contains('open')) {
+      requestAnimationFrame(() => {
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      });
+    }
+  }
+}
+
+function toggleAll(prefix) {
+  const btn = document.querySelector('.cs-expand-all[data-project="' + prefix + '"]');
+  const cards = document.querySelectorAll('#case-' + prefix + ' .cs-artifact-card');
+  const willOpen = btn.textContent.trim() === 'Expand all';
+  cards.forEach(c => c.classList.toggle('open', willOpen));
+  btn.textContent = willOpen ? 'Collapse all' : 'Expand all';
+  // Recalculate parent panel height since content height changed
+  const panel = document.getElementById('case-' + prefix);
+  if (panel && panel.classList.contains('open')) {
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+  }
+}
+</script>
+</body>
+</html>
